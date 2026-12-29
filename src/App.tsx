@@ -1,39 +1,49 @@
+import { useEffect } from "react";
+import { BrowserRouter, Link, Route, Routes, useLocation } from "react-router-dom";
+import { Nav } from "@/components/site/Nav";
+import { About } from "@/components/site/About";
+import { Projects } from "@/components/site/Projects";
+import { Journey } from "@/components/site/Journey";
+import { Contact } from "@/components/site/Contact";
+import { CustomCursor } from "@/components/site/CustomCursor";
+import { siteConfig } from "@/data/waleed";
+import Home from "@/pages/Home";
 
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Home from "./pages/Home";
-import About from "./pages/About";
-import Portfolio from "./pages/Portfolio";
-import Contact from "./pages/Contact";
-import NotFound from "./pages/NotFound";
-import Navbar from "./components/Navbar";
-import Footer from "./components/Footer";
-
-const queryClient = new QueryClient();
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [pathname]);
+  return null;
+}
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <div className="flex flex-col min-h-screen">
-          <Navbar />
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/portfolio" element={<Portfolio />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-          <Footer />
-        </div>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
+  <BrowserRouter>
+    <ScrollToTop />
+    <CustomCursor />
+    <Nav />
+    <main className="relative min-h-screen overflow-x-clip">
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<div className="pt-16"><About /><Journey /></div>} />
+        <Route path="/portfolio" element={<div className="pt-16"><Projects /></div>} />
+        <Route path="/contact" element={<div className="pt-16"><Contact /></div>} />
+        <Route
+          path="*"
+          element={
+            <div className="px-5 py-48 text-center">
+              <h1 className="display text-5xl">Page not found</h1>
+              <Link to="/" className="mt-6 inline-block underline">Go home</Link>
+            </div>
+          }
+        />
+      </Routes>
+    </main>
+    <footer className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 border-t px-5 py-8 text-xs text-muted-foreground sm:flex-row sm:px-8">
+      <p>© {new Date().getFullYear()} {siteConfig.name} · {siteConfig.role}</p>
+      <p className="mono-label">{siteConfig.location}</p>
+    </footer>
+  </BrowserRouter>
 );
 
 export default App;

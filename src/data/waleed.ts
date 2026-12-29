@@ -29,7 +29,7 @@ export const heroRoles = [
 
 export const aboutParagraphs = [
   "I'm Waleed Tahir, a Computer Science graduate from Muhammad Nawaz Sharif University of Agriculture, Multan, passionate about building responsive websites and cross-platform mobile apps.",
-  "Full-Stack Developer | CS Graduate from Muhammad Nawaz Sharif University of Agriculture, Multan | Building responsive websites and cross-platform mobile apps — from front-end design to back-end development and databases..",
+  "Full-Stack Developer | CS Graduate from Muhammad Nawaz Sharif University of Agriculture, Multan | Building responsive websites and cross-platform mobile apps — from front-end design to back-end development and databases.",
   "My Final Year Project, Potato Disease Detection App, is a bilingual (Urdu/English) cross-platform mobile application built for Pakistani farmers using React Native and Expo — integrating AI-based disease detection, GPS-based weather risk alerts, and Urdu text-to-speech to make the app accessible even to illiterate users.",
 ];
 
@@ -73,8 +73,8 @@ export const skillGroups = [
   },
   {
     icon: "web",
-    title: "Databses and Storage",
-    items: ["PostgreSQL", "SQLite", "Firebase"],
+    title: "Databases and Storage",
+    items: ["PostgreSQL", "SQLite", "Firebase", "MongoDB"],
   },
   {
     icon: "tools",
@@ -115,7 +115,8 @@ export type Project = {
   category: "mobile" | "web";
   description: string[];
   tags: string[];
-  githubUrl: string;
+  githubUrl: string; // repository link; leave "" until you have it
+  demoUrl: string; // live demo, video or store link; leave "" until you have it
   images: string[];
   featured?: boolean;
 };
@@ -145,6 +146,7 @@ export const projects: Project[] = [
       "API Development",
     ],
     githubUrl: "https://github.com/waleed1233/potato-disease-app.git",
+    demoUrl: "",
     images: [
       "/screenshots/potato/dashboard.png",
       "/screenshots/potato/login.png",
@@ -157,15 +159,37 @@ export const projects: Project[] = [
   },
   {
     id: 2,
+    title: "PSD to HTML Website",
+    org: "Personal Project",
+    category: "web",
+    featured: true,
+    description: [
+      "Converted a PSD-based website design into a functional and visually appealing multi-page website using HTML, CSS, Bootstrap and JavaScript. Implemented responsive layouts, consistent styling, intuitive navigation and dedicated sections for company information, services, team members, client testimonials and contact details. Focused on translating the original design into a clean, user-friendly web experience across different screen sizes.",
+    ],
+    tags: ["HTML5", "CSS3", "Bootstrap", "JavaScript", "Responsive Web Design"],
+    githubUrl: "https://github.com/waleed1233/innovative-psd",
+    demoUrl: "",
+    images: [
+      "/screenshots/innovative/main.png",
+      "/screenshots/innovative/main1.png",
+      "/screenshots/innovative/main2.png",
+      "/screenshots/innovative/main3.png",
+      "/screenshots/innovative/main4.png",
+      "/screenshots/innovative/main5.png",
+    ],
+  },
+  {
+    id: 3,
     title: "Personal Expense Tracker App",
     org: "Personal",
     category: "mobile",
-    featured: true,
+    featured: false,
     description: [
       "Built a cross-platform iOS & Android expense tracking app with features including categorized expense & income management, monthly budget limits with push notifications alerts, and an interactive calendar view showing daily transactions. Integrated an analytics dashboard with 6-month trend charts and category breakdowns, with persistent local storage ensuring data is retained across sessions. Implemented full dark mode support, real-time budget progress tracking, and multi-screen navigation using React Navigation with a clean, responsive UI.",
     ],
     tags: ["React Native", "TypeScript", "AsyncStorage", "Chart Kit"],
     githubUrl: "https://github.com/waleed1233/expense-tracker",
+    demoUrl: "",
     images: [
       "/screenshots/expense/main.png",
       "/screenshots/expense/cal.png",
@@ -174,7 +198,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 3,
+    id: 4,
     title: "Fitness & Workout Planner",
     org: "Personal",
     category: "mobile",
@@ -183,6 +207,7 @@ export const projects: Project[] = [
     ],
     tags: ["React Native", "TypeScript", "UI/UX", "Health Tech"],
     githubUrl: "https://github.com/waleed1233",
+    demoUrl: "",
     images: [
       "/screenshots/fitness/Dashboard_fitness.jpeg",
       "/screenshots/fitness/workout_library_screen.jpeg",
@@ -191,7 +216,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 4,
+    id: 5,
     title: "StudentMS",
     org: "Interview Project",
     category: "web",
@@ -199,12 +224,38 @@ export const projects: Project[] = [
       "A full-stack web application for managing student profiles, built with a FastAPI + PostgreSQL backend and a React frontend. Implements secure JWT-based authentication with mandatory email verification, and validates phone numbers using Google's libphonenumber with an optional SMS OTP confirmation flow. The backend follows a clean, microservice-style layered architecture — routers handle HTTP only, all business logic lives in dedicated service classes, and a repository layer isolates database access — making the codebase easy to test, extend, and maintain. Includes role-based access control with a dedicated admin dashboard for viewing all registered students.",
     ],
     tags: ["FastAPI", "React", "PostgreSQL", "JWT", "SQLAlchemy", "Pydantic"],
-    githubUrl: "https://github.com/waleed1233/expense-tracker",
+    githubUrl: "https://github.com/waleed1233/student-management-frontend",
+    demoUrl: "",
     images: [
       "/screenshots/students/admin.png",
       "/screenshots/students/login.png",
       "/screenshots/students/profile.png",
       "/screenshots/students/register.png",
+    ],
+  },
+  {
+    id: 6,
+    title: "News App",
+    org: "Personal Project",
+    category: "mobile",
+    description: [
+      "A mobile news application built with React Native and Expo, designed to provide users with an easy and convenient way to explore the latest news. Features a clean and user-friendly interface, organized news categories, and news article browsing. The application offers a responsive mobile experience with smooth navigation, allowing users to stay updated with current events and access news content on the go.",
+    ],
+    tags: [
+      "React Native",
+      "Expo",
+      "JavaScript",
+      "Mobile Development",
+      "API Integration",
+    ],
+    githubUrl: "https://github.com/waleed1233/news-app",
+    demoUrl: "",
+    images: [
+      "/screenshots/news/login.jpeg",
+      "/screenshots/news/home.jpeg",
+      "/screenshots/news/favourite.jpeg",
+      "/screenshots/news/search.jpeg",
+      "/screenshots/news/profile.jpeg",
     ],
   },
 ];
@@ -213,7 +264,7 @@ export const experience = [
   {
     title: "Odoo Developer",
     org: "RDC (Red Flag Consulting) Group",
-    period: "Aug - Present",
+    period: "Aug 2026 - Present",
     description: [
       "Developed custom modules on Odoo 18 Community using Python, XML views, and QWeb, enabling data sharing between modules.",
       "Built a vehicle and driver tracking feature within the Contacts app and a full hospital management system with departments, doctors, patients, appointments, auto-numbering, role-based access, and printable PDF slips.",
