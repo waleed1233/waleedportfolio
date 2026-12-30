@@ -87,7 +87,7 @@ const extras: Record<number, Extra> = {
   4: {
     kicker: "Health · Mobile",
     tagline: "Plan workouts and track progress.",
-    description: source[2]!.description[0]!,
+    description: source[3]!.description[0]!,
     features: [
       "Exercise library",
       "Daily schedule builder",
